@@ -3,6 +3,18 @@ const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector("#site-nav");
 const form = document.querySelector("#contact-form");
 
+/* Seasonal banner: remove after holidays (with the HTML block and the CSS block).
+   Keeps the mobile menu below the full sticky header, banner included. */
+function syncHeaderOffset() {
+  if (!header) return;
+  document.documentElement.style.setProperty("--site-header-offset", `${header.offsetHeight}px`);
+}
+
+syncHeaderOffset();
+if (header && "ResizeObserver" in window) {
+  new ResizeObserver(syncHeaderOffset).observe(header);
+}
+
 function setScrolled() {
   if (!header) return;
   header.classList.toggle("is-scrolled", window.scrollY > 8);
